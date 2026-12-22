@@ -1,67 +1,880 @@
-<!DOCTYPE HTML>
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NOVARIS - The ultimate Devil May Cry lore archive.">
+<title>NOVARIS | Lore Archive</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-	<head>
-		<meta charset="utf-8">
-	
-		<title>gizmo</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-		<link rel="icon" type="/image/x-icon" href="./data/logo.png">
+:root {
+    --background: #08090c;
+    --surface: #101116;
+    --surface-light: #171920;
+    --red: #bd2028;
+    --red-light: #f04450;
+    --text: #eeeeef;
+    --muted: #85858f;
+    --border: #252630;
+}
 
-		<link rel="stylesheet" href="./data/style.css">
-	</head>
-	<body>
-		<header>
-			<div class="container">
-            <div id="logo"><a href="./index.html"><img src="./data/logo.png"></a></div>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="./index.html">Home</a></li>
-                    <li><a href="./pages/emu.html">Emulators</a></li>
-                    <!--<li><a href="./pages/wiki/home.html">Wiki</a></li>-->
-                    <li><a href="https://github.com/capr1tus/gizmo">Repo</a></li> <!-- this is the main repo, which allows you to use codespaces- the mirror is down below in the getting started area-->
-                  
-                </ul>
-            </nav>
-        </div>
-		</header>
-		<div class="content">
-		
-			<h1>gizmo</h1>
-			<!--
-			in order:
-			Release Version
-			Stars
-			Repo Size
-			-->
-			
-			<img alt="GitHub Release" src="https://img.shields.io/github/v/release/capr1tus/gizmo?include_prereleases&style=for-the-badge&labelColor=%23393552&color=%23ea9a97">
-			<img alt="GitHub Repo stars" src="https://img.shields.io/github/stars/capr1tus/gizmo?style=for-the-badge&labelColor=%23393552&color=%239ccfd8">
-			<img alt="GitHub repo size" src="https://img.shields.io/github/repo-size/capr1tus/gizmo?style=for-the-badge&labelColor=%23393552&color=%23c4a7e7">
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
 
-			<hr>
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(160,20,30,.13), transparent 45%),
+        radial-gradient(ellipse at 85% 70%, rgba(30,35,70,.12), transparent 45%);
+}
 
-			<p>a retro emulation frontend with a clean and beautiful UI, powered by webretro.</p>
-			
-			<hr>
-			<!--<h2>get started</h2>
-			<p>if you're not interested in hosting gizmo yourself, navigate to the <i>Emulators</i> tab, and select your desired system.</p>
-			<p>otherwise, go to the <i>Wiki</i> tab, then <i>hosting gizmo</i>.</p>		
-			<hr>-->
-			<h2>new updates</h2>
-			<p>1. Removed wiki due to it having information you could find on the repo yourself.</p>
-			<p>2. started on adding all systems instead of just "popular" ones.</p>
-			<p>3. starting to work on cleaning out all of the original webretro UI.</p>
+.container {
+    width: min(1250px, 92%);
+    margin: auto;
+}
 
-			
+/* HEADER */
 
+header {
+    padding: 65px 0 35px;
+    text-align: center;
+}
 
+.logo {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 800;
+    letter-spacing: 13px;
+    color: #fff;
+    text-shadow: 0 0 35px rgba(189,32,40,.4);
+}
 
+.logo span {
+    color: var(--red-light);
+}
 
+.header-subtitle {
+    margin-top: 12px;
+    font-size: 11px;
+    letter-spacing: 7px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
 
-			
-			<p></p>
-		</div>
-	</body>
+.header-line {
+    width: 75px;
+    height: 2px;
+    background: var(--red);
+    margin: 25px auto;
+    box-shadow: 0 0 15px var(--red);
+}
+
+.description {
+    color: #888995;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* NAVIGATION */
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 40px 0;
+}
+
+.nav-btn {
+    padding: 13px 23px;
+    background: #111218;
+    border: 1px solid var(--border);
+    color: #999ba7;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: rgba(189,32,40,.15);
+    color: white;
+    border-color: var(--red);
+    box-shadow: 0 0 20px rgba(189,32,40,.12);
+}
+
+/* SECTION TITLE */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 45px 0 20px;
+}
+
+.section-heading h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+}
+
+.section-heading::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, #35353b, transparent);
+}
+
+/* CARDS */
+
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+    padding: 10px 0 50px;
+}
+
+.item-card {
+    background: linear-gradient(145deg, #14151b, #0d0e13);
+    border: 1px solid var(--border);
+    padding: 25px;
+    min-height: 190px;
+    text-align: left;
+    color: white;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: .35s ease;
+    animation: appear .5s ease both;
+}
+
+.item-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--red-light);
+    transition: .35s;
+}
+
+.item-card:hover {
+    transform: translateY(-6px);
+    border-color: #75232a;
+    background: linear-gradient(145deg, #1a1519, #101116);
+    box-shadow: 0 15px 35px rgba(0,0,0,.35);
+}
+
+.item-card:hover::before {
+    height: 100%;
+}
+
+.card-icon {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.item-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: #f2f2f2;
+    margin-bottom: 9px;
+}
+
+.item-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.tag {
+    display: inline-block;
+    margin-top: 17px;
+    padding: 6px 10px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #d56a70;
+    border: 1px solid #432126;
+    background: rgba(189,32,40,.07);
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MODAL */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.88);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 750px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 40px;
+    position: relative;
+    background: #111218;
+    border: 1px solid #68242b;
+    box-shadow: 0 0 70px rgba(189,32,40,.12);
+    transform: translateY(20px);
+    transition: .3s;
+}
+
+.modal-overlay.active .modal-content {
+    transform: translateY(0);
+}
+
+.modal-close {
+    position: absolute;
+    right: 20px;
+    top: 18px;
+    width: 38px;
+    height: 38px;
+    background: #1b1c23;
+    color: white;
+    border: 1px solid #33343b;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    background: var(--red);
+}
+
+.modal-content h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 27px;
+    color: var(--red-light);
+    padding-right: 40px;
+}
+
+.modal-subtitle {
+    margin-top: 10px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    color: #777984;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.story-text {
+    padding-top: 25px;
+    color: #b8b9c1;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.story-text p {
+    margin-bottom: 18px;
+}
+
+.story-text .highlight {
+    color: var(--red-light);
+    font-weight: 600;
+}
+
+.story-text .quote {
+    border-left: 3px solid var(--red);
+    padding: 12px 20px;
+    margin-top: 25px;
+    color: #aaa;
+    background: rgba(189,32,40,.06);
+    font-style: italic;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 35px 0;
+    color: #555660;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+footer span {
+    color: var(--red-light);
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+    header {
+        padding-top: 45px;
+    }
+
+    .logo {
+        letter-spacing: 7px;
+    }
+
+    .header-subtitle {
+        letter-spacing: 3px;
+    }
+
+    .navigation {
+        gap: 7px;
+    }
+
+    .nav-btn {
+        padding: 12px 15px;
+        font-size: 9px;
+    }
+
+    .items-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content {
+        padding: 30px 22px;
+    }
+
+    .modal-content h2 {
+        font-size: 21px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1 class="logo">NOVA<span>RIS</span></h1>
+
+        <p class="header-subtitle">The Ultimate Lore Archive</p>
+
+        <div class="header-line"></div>
+
+        <p class="description">
+            Explore the worlds, stories and legends of Devil May Cry.
+        </p>
+    </header>
+
+    <nav class="navigation" aria-label="Archive categories">
+        <button class="nav-btn active" data-category="games">GAMES</button>
+        <button class="nav-btn" data-category="manga">MANGA</button>
+        <button class="nav-btn" data-category="novels">NOVELS</button>
+        <button class="nav-btn" data-category="characters">CHARACTERS</button>
+        <button class="nav-btn" data-category="anime">ANIME</button>
+    </nav>
+
+    <div class="section-heading">
+        <h2 id="sectionTitle">THE GAMES</h2>
+    </div>
+
+    <main class="items-grid" id="itemsGrid"></main>
+
+    <footer>
+        NOVARIS ARCHIVE &nbsp; | &nbsp;
+        <span>DEVIL MAY CRY</span>
+        <br><br>
+        FAN-MADE PROJECT · NOT AFFILIATED WITH CAPCOM
+    </footer>
+
+</div>
+
+<!-- INFORMATION WINDOW -->
+
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content" role="dialog"
+         aria-modal="true" aria-labelledby="modalTitle">
+
+        <button class="modal-close" id="modalClose"
+                aria-label="Close">&times;</button>
+
+        <h2 id="modalTitle"></h2>
+        <div class="modal-subtitle" id="modalSubtitle"></div>
+        <div class="story-text" id="modalStory"></div>
+
+    </div>
+</div>
+
+<script>
+
+const loreData = {
+
+games: [
+{
+icon:"🗡️",
+title:"Devil May Cry",
+year:"2001",
+tag:"Game One",
+subtitle:"The Beginning of a Legend",
+story:`
+<p><span class="highlight">Dante</span>, a demon hunter and the son of the legendary Sparda, receives a mysterious visit from a woman named Trish. She leads him to Mallet Island, where the powerful demon emperor Mundus is preparing to return.</p>
+<p>As Dante explores the island, he encounters dangerous demons and a mysterious armored warrior known as Nelo Angelo. He eventually discovers that this warrior is his lost brother, Vergil.</p>
+<p>With Trish's help, Dante confronts Mundus and defeats him, beginning his journey as one of the most powerful demon hunters in the world.</p>
+<div class="quote">"The legend begins with a sword, a gun, and a demon hunter."</div>`
+},
+{
+icon:"🌑",
+title:"Devil May Cry 2",
+year:"2003",
+tag:"Game Two",
+subtitle:"Shadows of the Past",
+story:`
+<p>Dante travels to an island called Dumary Island, where he meets Lucia, a member of a clan that protects humanity from demons.</p>
+<p>Together, they investigate Arius, a powerful businessman who wants to summon the demon Argosax and gain supernatural power.</p>
+<p>Dante and Lucia work together to stop Arius and prevent a dangerous invasion from the demon world.</p>
+<div class="quote">"Even in darkness, the fight continues."</div>`
+},
+{
+icon:"🔥",
+title:"Devil May Cry 3",
+year:"2005",
+tag:"Game Three",
+subtitle:"Dante's Awakening",
+story:`
+<p>Set before the original game, this story follows a younger Dante as he begins his career as a demon hunter.</p>
+<p>His brother Vergil attempts to unlock the power of their father by opening the mysterious tower Temen-ni-gru.</p>
+<p>Dante meets Lady, a human demon hunter who is pursuing her father Arkham. The three become involved in a conflict over Sparda's legendary power.</p>
+<p>The story explores the complicated relationship between the two brothers and explains how Dante's agency was created.</p>
+<div class="quote">"Devils never cry."</div>`
+},
+{
+icon:"⚔️",
+title:"Devil May Cry 4",
+year:"2008",
+tag:"Game Four",
+subtitle:"The Order of the Sword",
+story:`
+<p>The story takes place in Fortuna, a city controlled by the Order of the Sword. Its young knight Nero discovers that the organization has a dangerous secret.</p>
+<p>After Dante appears and kills the Order's leader, Nero begins investigating the truth behind the mysterious events.</p>
+<p>Nero eventually discovers more about his demonic abilities and the connection between his family and Dante.</p>
+<div class="quote">"I'll decide my own future."</div>`
+},
+{
+icon:"🌳",
+title:"Devil May Cry 5",
+year:"2019",
+tag:"Game Five",
+subtitle:"The Return of Vergil",
+story:`
+<p>A mysterious demonic tree called the <span class="highlight">Qliphoth</span> grows in Red Grave City, threatening the human world.</p>
+<p>Dante, Nero and a mysterious man named V become involved in the investigation. Their enemy is Urizen, a powerful demon seeking unlimited strength.</p>
+<p>As the story develops, the truth about V and Urizen is revealed. They are two halves of Vergil, separated by the power of Yamato.</p>
+<p>In the final chapter, Dante and Vergil enter the demon world while Nero stays behind to protect humanity.</p>
+<div class="quote">"The strongest weapon is not always the one you hold."</div>`
+},
+{
+icon:"🌀",
+title:"DmC: Devil May Cry",
+year:"2013",
+tag:"Alternate Universe",
+subtitle:"A Different Beginning",
+story:`
+<p>DmC is a separate interpretation of the Devil May Cry universe, featuring a different version of Dante.</p>
+<p>Dante discovers that he is a Nephilim, the child of an angel and a demon. He joins forces with Kat and Vergil to challenge the powerful demon Mundus.</p>
+<p>The game introduces Limbo, a strange dimension that allows demons to manipulate the human world.</p>
+<div class="quote">"A different world. A different legend."</div>`
+}
+],
+
+manga:[
+{
+icon:"📖",
+title:"Visions of V",
+year:"2019–2022",
+tag:"Manga",
+subtitle:"The Story Behind V",
+story:`
+<p>Visions of V expands the story of the mysterious character V from Devil May Cry 5.</p>
+<p>The manga explores his memories, his connection to Vergil and the three familiars that accompany him: Griffon, Shadow and Nightmare.</p>
+<p>It provides additional background to the events leading into Devil May Cry 5.</p>`
+},
+{
+icon:"📕",
+title:"Devil May Cry 3 Manga",
+year:"2005–2006",
+tag:"Manga",
+subtitle:"The Brothers' Past",
+story:`
+<p>This manga takes place before the events of Devil May Cry 3.</p>
+<p>It follows a younger Dante and explores the complicated history between him and Vergil.</p>
+<p>The story provides additional background to the brothers and their different ambitions.</p>`
+}
+],
+
+novels:[
+{
+icon:"📘",
+title:"Devil May Cry Novel",
+year:"2002",
+tag:"Novel",
+subtitle:"Dante's Early Years",
+story:`
+<p>This novel explores Dante's life before the events of the original Devil May Cry game.</p>
+<p>It introduces early adventures and characters connected to Dante's past, including his former identity as Tony Redgrave.</p>`
+},
+{
+icon:"📙",
+title:"Deadly Fortune",
+year:"2009",
+tag:"Novel",
+subtitle:"The Story of Fortuna",
+story:`
+<p>Deadly Fortune is a novel adaptation of Devil May Cry 4.</p>
+<p>The story provides additional information about Nero, Dante, the Order of the Sword and the events surrounding Fortuna.</p>`
+},
+{
+icon:"📗",
+title:"Before the Nightmare",
+year:"2019",
+tag:"Novel",
+subtitle:"Before Devil May Cry 5",
+story:`
+<p>This novel takes place before Devil May Cry 5.</p>
+<p>It explores the events that bring Dante, Nero and V together and introduces more details about Nico and the characters surrounding them.</p>`
+}
+],
+
+characters:[
+{
+icon:"🗡️",
+title:"Dante",
+year:"DMC 1–5",
+tag:"Main Character",
+subtitle:"The Legendary Devil Hunter",
+story:`
+<p>Dante is the son of Sparda and Eva, and the younger twin brother of Vergil.</p>
+<p>He works as a professional demon hunter and operates an agency called Devil May Cry.</p>
+<p>Dante is known for his powerful abilities, humorous personality, red coat and legendary weapons, including Rebellion and Ebony & Ivory.</p>`
+},
+{
+icon:"🔵",
+title:"Vergil",
+year:"DMC 1, 3, 5",
+tag:"Main Character",
+subtitle:"The Pursuit of Power",
+story:`
+<p>Vergil is Dante's twin brother and the father of Nero.</p>
+<p>Unlike Dante, Vergil believes that absolute power is necessary to protect himself and achieve his goals.</p>
+<p>He is famous for his katana Yamato, which can cut through dimensions and separate different forms of power.</p>`
+},
+{
+icon:"🐺",
+title:"Nero",
+year:"DMC 4–5",
+tag:"Main Character",
+subtitle:"The Young Demon Hunter",
+story:`
+<p>Nero is a young demon hunter who first appears in Devil May Cry 4.</p>
+<p>He possesses demonic abilities and originally uses a powerful arm called Devil Bringer.</p>
+<p>He later discovers that Vergil is his father and learns to control his own abilities while protecting the people he cares about.</p>`
+},
+{
+icon:"⚡",
+title:"Trish",
+year:"DMC 1–5",
+tag:"Ally",
+subtitle:"Created by Mundus",
+story:`
+<p>Trish is a demon created by Mundus using the appearance of Eva, Dante's mother.</p>
+<p>Originally sent to deceive Dante, she eventually becomes his ally after he saves her.</p>
+<p>She possesses incredible demonic abilities and can control electricity.</p>`
+},
+{
+icon:"🔫",
+title:"Lady",
+year:"DMC 3–5",
+tag:"Human Hunter",
+subtitle:"The Demon Hunter",
+story:`
+<p>Lady, whose real name is Mary, is a human demon hunter and the daughter of Arkham.</p>
+<p>She first appears in Devil May Cry 3 while attempting to stop her father.</p>
+<p>Although she does not possess demonic powers, she is an extremely skilled fighter.</p>`
+},
+{
+icon:"📖",
+title:"V",
+year:"DMC 5",
+tag:"Main Character",
+subtitle:"The Human Half of Vergil",
+story:`
+<p>V is a mysterious man who hires Dante to defeat a powerful demon.</p>
+<p>He controls three familiars: Griffon, Shadow and Nightmare.</p>
+<p>Eventually, it is revealed that V represents the human half of Vergil, separated by the power of Yamato.</p>`
+},
+{
+icon:"🔧",
+title:"Nico",
+year:"DMC 5",
+tag:"Engineer",
+subtitle:"The Inventor",
+story:`
+<p>Nico is an engineer and weapons specialist who helps Nero during Devil May Cry 5.</p>
+<p>She creates the Devil Breaker mechanical arms and supports the team with her inventions.</p>`
+},
+{
+icon:"🛡️",
+title:"Sparda",
+year:"Legend",
+tag:"Legendary Demon",
+subtitle:"The Legendary Dark Knight",
+story:`
+<p>Sparda was a powerful demon who turned against the demon emperor Mundus to protect humanity.</p>
+<p>He sealed the demon world away and later had two sons with a human woman named Eva.</p>
+<p>His legacy plays a major role throughout the entire Devil May Cry series.</p>`
+},
+{
+icon:"😈",
+title:"Mundus",
+year:"DMC 1",
+tag:"Antagonist",
+subtitle:"The Demon Emperor",
+story:`
+<p>Mundus is one of the most powerful demons and the main antagonist of the original Devil May Cry.</p>
+<p>He was defeated and sealed away by Sparda before eventually returning to threaten humanity.</p>`
+},
+{
+icon:"🔥",
+title:"Urizen",
+year:"DMC 5",
+tag:"Antagonist",
+subtitle:"The Demon Half of Vergil",
+story:`
+<p>Urizen is the demonic half of Vergil, created when Vergil used Yamato to separate his humanity from his demonic nature.</p>
+<p>He seeks unlimited power and becomes responsible for the growth of the Qliphoth tree.</p>`
+}
+],
+
+anime:[
+{
+icon:"📺",
+title:"Devil May Cry: The Animated Series",
+year:"2007",
+tag:"12 Episodes",
+subtitle:"Dante's Adventures",
+story:`
+<p>The original animated series follows Dante as he works as a demon hunter.</p>
+<p>Throughout the episodes, he accepts different jobs, encounters dangerous demons and meets several familiar characters.</p>
+<p>The series also introduces Patty Lowell, a young girl who becomes part of Dante's daily life.</p>`
+},
+{
+icon:"🎬",
+title:"Devil May Cry",
+year:"2025",
+tag:"Netflix Series",
+subtitle:"A New Animated Adaptation",
+story:`
+<p>The Netflix adaptation presents a new interpretation of the Devil May Cry universe.</p>
+<p>The series follows Dante as he becomes involved in a conflict between human and demonic forces.</p>
+<p>Produced by Adi Shankar and animated by Studio Mir, the adaptation introduces its own take on the franchise's characters and story.</p>`
+}
+]
+
+};
+
+// ELEMENTS
+
+const grid = document.getElementById("itemsGrid");
+const overlay = document.getElementById("modalOverlay");
+const modalTitle = document.getElementById("modalTitle");
+const modalSubtitle = document.getElementById("modalSubtitle");
+const modalStory = document.getElementById("modalStory");
+const modalClose = document.getElementById("modalClose");
+const sectionTitle = document.getElementById("sectionTitle");
+
+let previousFocus = null;
+
+// CATEGORY TITLES
+
+const categoryTitles = {
+    games: "THE GAMES",
+    manga: "THE MANGA",
+    novels: "THE NOVELS",
+    characters: "CHARACTERS",
+    anime: "ANIMATED SERIES"
+};
+
+// DISPLAY CARDS
+
+function renderItems(category) {
+
+    const items = loreData[category] || [];
+
+    sectionTitle.textContent = categoryTitles[category];
+
+    grid.innerHTML = "";
+
+    items.forEach((item, index) => {
+
+        const card = document.createElement("button");
+
+        card.type = "button";
+        card.className = "item-card";
+        card.style.animationDelay = `${index * 0.05}s`;
+
+        const icon = document.createElement("span");
+        icon.className = "card-icon";
+        icon.textContent = item.icon;
+
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+
+        const subtitle = document.createElement("p");
+        subtitle.textContent = item.subtitle;
+
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = `${item.year} · ${item.tag}`;
+
+        card.append(icon, title, subtitle, tag);
+
+        card.addEventListener("click", () => {
+            openModal(item, card);
+        });
+
+        grid.appendChild(card);
+
+    });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// OPEN INFORMATION WINDOW
+
+function openModal(item, trigger) {
+
+    previousFocus = trigger;
+
+    modalTitle.textContent = item.title;
+    modalSubtitle.textContent = `${item.year} · ${item.tag}`;
+    modalStory.innerHTML = item.story;
+
+    overlay.classList.add("active");
+
+    document.body.style.overflow = "hidden";
+
+    modalClose.focus();
+}
+
+// CLOSE INFORMATION WINDOW
+
+function closeModal() {
+
+    overlay.classList.remove("active");
+
+    document.body.style.overflow = "";
+
+    if (previousFocus) {
+        previousFocus.focus();
+        previousFocus = null;
+    }
+
+}
+
+// CATEGORY BUTTONS
+
+document.querySelectorAll(".nav-btn").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll(".nav-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        renderItems(button.dataset.category);
+
+    });
+
+});
+
+// MODAL EVENTS
+
+modalClose.addEventListener("click", closeModal);
+
+overlay.addEventListener("click", event => {
+
+    if (event.target === overlay) {
+        closeModal();
+    }
+
+});
+
+document.addEventListener("keydown", event => {
+
+    if (
+        event.key === "Escape" &&
+        overlay.classList.contains("active")
+    ) {
+        closeModal();
+    }
+
+});
+
+// START WEBSITE
+
+renderItems("games");
+
+</script>
+
+</body>
 </html>
