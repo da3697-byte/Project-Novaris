@@ -1,0 +1,19 @@
+{
+    "name": "gizmo",
+    "version": "0.0.7",
+    "description": "a good looking emulation frontent powered by webretro.",
+    "repository": "https://github.com/capr1tus/gizmo",
+    "author": "capr1tus",
+    "license": "MIT",
+    "private": false,
+    "devDependencies": {
+        "nodemon": "^3.1.9",
+        "static-server": "^3.0.0"
+    },
+    "scripts": {
+        "start": "npm install -g static-server && npm install -g nodemon && nodemon --exec static-server -p 8080 -e html"
+    },
+    "dependencies": {
+        "micro": "^10.0.1"
+    }
+}
